@@ -1,7 +1,5 @@
 package org.example;
 
-import java.util.concurrent.locks.ReentrantLock;
-
 public final class SynchronizedCounter implements Counter {
 
     private int count = 0;

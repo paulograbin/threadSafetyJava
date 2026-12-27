@@ -1,11 +1,12 @@
 package org.example;
 
+import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
 public final class LockCounter implements Counter {
 
     private int count = 0;
-    private final ReentrantLock lock = new ReentrantLock();
+    private final Lock lock = new ReentrantLock();
 
     @Override
     public void increment() {
@@ -20,6 +21,11 @@ public final class LockCounter implements Counter {
 
     @Override
     public int get() {
-        return count;
+        lock.lock();
+        try {
+            return count;
+        } finally {
+            lock.unlock();
+        }
     }
 }

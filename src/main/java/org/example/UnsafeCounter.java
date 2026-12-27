@@ -2,8 +2,6 @@ package org.example;
 
 import sun.misc.Unsafe;
 
-import java.util.concurrent.locks.ReentrantLock;
-
 public final class UnsafeCounter implements Counter {
 
     private volatile int count = 0;

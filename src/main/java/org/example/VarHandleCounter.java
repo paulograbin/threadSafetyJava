@@ -5,30 +5,24 @@ import java.lang.invoke.VarHandle;
 
 public final class VarHandleCounter implements Counter {
 
-    private volatile int count = 0;
+    private volatile int value = 0;
     private static final VarHandle VALUE;
 
     static {
         try {
-            VALUE = MethodHandles.lookup().findVarHandle(VarHandleCounter.class, "count", int.class);
-        }catch (ReflectiveOperationException e) {
-            throw new ExceptionInInitializerError(e);
+            VALUE = MethodHandles.lookup().findVarHandle(VarHandleCounter.class, "value", int.class);
+        } catch (ReflectiveOperationException e) {
+            throw new Error(e);
         }
     }
 
     @Override
-    public synchronized void increment() {
-        int current;
-
-        do {
-            current = (int) VALUE.getVolatile(this);
-        } while (!VALUE.compareAndSet(this, current, current + 1));
-
-        count++;
+    public void increment() {
+        VALUE.getAndAdd(this, 1);
     }
 
     @Override
     public synchronized int get() {
-        return count;
+        return value;
     }
 }
