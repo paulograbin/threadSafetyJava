@@ -19,8 +19,8 @@ public class Main {
 //        var counter = new LockCounter();
 //        var counter = new AtomicCounter();
 
-        ExecutorService executorService = Executors.newFixedThreadPool(10000);
-        Runnable runnable = counter::increment;
+        try (ExecutorService executorService = Executors.newVirtualThreadPerTaskExecutor();) {
+            Runnable runnable = counter::increment;
 
         for (int i = 0; i <= 10000000; i++) {
             executorService.submit(runnable);
