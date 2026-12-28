@@ -1,6 +1,6 @@
 package org.example;
 
-public final class SynchronizedCounter implements Counter {
+public final class SynchronizedCounter implements LockCounter{
 
     private int count = 0;
 

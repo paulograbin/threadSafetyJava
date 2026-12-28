@@ -1,6 +1,6 @@
 package org.example;
 
-public sealed interface Counter permits CompareAndSwapCounter, LockCounter, LongAdderCounter, SimpleCounter, SynchronizedCounter {
+public sealed interface Counter permits CompareAndSwapCounter, LockCounter, SimpleCounter {
 
     void increment();
 

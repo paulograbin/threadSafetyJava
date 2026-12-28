@@ -3,7 +3,6 @@ package org.example;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Fork;
-import org.openjdk.jmh.annotations.Group;
 import org.openjdk.jmh.annotations.Level;
 import org.openjdk.jmh.annotations.Measurement;
 import org.openjdk.jmh.annotations.Mode;
@@ -41,7 +40,7 @@ public class CounterBenchmark {
     public void setUp() {
         counter = switch (impl) {
             case "Synchronized" -> new SynchronizedCounter();
-            case "Lock" -> new LockCounter();
+            case "Lock" -> new ReentrantLockCounter();
             case "Atomic" -> new AtomicCounter();
             case "Unsafe" -> new UnsafeCounter();
             case "VarHandle" -> new VarHandleCounter();
