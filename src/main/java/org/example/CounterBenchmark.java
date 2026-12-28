@@ -27,8 +27,8 @@ import java.util.concurrent.TimeUnit;
 @BenchmarkMode(Mode.Throughput)
 @OutputTimeUnit(TimeUnit.MILLISECONDS)
 @Warmup(iterations = 5, time = 1)
-@Measurement(iterations = 5, time = 1)
-@Fork(2)
+@Measurement(iterations = 8, time = 1)
+@Fork(3)
 @State(Scope.Benchmark)
 public class CounterBenchmark {
 
