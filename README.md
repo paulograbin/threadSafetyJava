@@ -1,5 +1,14 @@
 Code based on article https://foojay.io/today/thread-safe-counter-in-java-a-comprehensive-guide/
 
+| Benchmark                  | (impl)       | Mode  | Cnt | Score       | Error       | Error % | Units  |
+|----------------------------|--------------|-------|-----|-------------|-------------|---------|--------|
+| CounterBenchmark.increment | Synchronized | thrpt | 24  | 169758.371  | ± 11960.924 | ±7.0%   | ops/ms |
+| CounterBenchmark.increment | Lock         | thrpt | 24  | 120361.942  | ± 3937.469  | ±3.3%   | ops/ms |
+| CounterBenchmark.increment | Atomic       | thrpt | 24  | 31998.312   | ± 4836.457  | ±15.1%  | ops/ms |
+| CounterBenchmark.increment | Unsafe       | thrpt | 24  | 4984.584    | ± 738.152   | ±14.8%  | ops/ms |
+| CounterBenchmark.increment | VarHandle    | thrpt | 24  | 36113.109   | ± 3674.010  | ±10.2%  | ops/ms |
+| CounterBenchmark.increment | LongAdder    | thrpt | 24  | 1972431.190 | ± 85532.986 | ±4.3%   | ops/ms |
+
 # Running the benchmarks
 
 The counters are benchmarked with [JMH](https://github.com/openjdk/jmh). Build the
