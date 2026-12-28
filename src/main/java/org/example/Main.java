@@ -11,10 +11,12 @@ public class Main {
     static void main() throws InterruptedException {
         Instant start = Instant.now();
 
-        var counter = new SimpleCounter();
+//        var counter = new SimpleCounter();
 //        var counter = new SynchronizedCounter();
 //        var counter = new LockCounter();
 //        var counter = new AtomicCounter();
+//        var counter = new VarHandleCounter();
+        var counter = new UnsafeCounter();
 
         try (ExecutorService executorService = Executors.newVirtualThreadPerTaskExecutor();) {
             Runnable runnable = counter::increment;

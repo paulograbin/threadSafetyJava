@@ -13,6 +13,6 @@ public final class LongAdderCounter implements Counter {
 
     @Override
     public int get() {
-        counter.intValue();
+        return counter.intValue();
     }
 }

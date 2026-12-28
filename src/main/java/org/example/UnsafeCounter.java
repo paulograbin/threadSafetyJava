@@ -2,15 +2,20 @@ package org.example;
 
 import sun.misc.Unsafe;
 
+import java.lang.reflect.Field;
+
 public final class UnsafeCounter implements Counter {
 
     private volatile int count = 0;
-    private static final Unsafe unsafe = Unsafe.getUnsafe();
-    private static final long valueOffset;
+    private static Unsafe UNSAFE;
+    private static long valueOffset;
 
     static {
         try {
-            valueOffset = unsafe.objectFieldOffset(UnsafeCounter.class.getDeclaredField("count"));
+            Field theUnsafe = Unsafe.class.getDeclaredField("theUnsafe");
+            theUnsafe.setAccessible(true);
+            UNSAFE = (Unsafe) theUnsafe.get(null);
+            valueOffset = UNSAFE.objectFieldOffset(UnsafeCounter.class.getDeclaredField("count"));
         } catch (Exception e) {
             throw new Error(e);
         }
@@ -21,9 +26,10 @@ public final class UnsafeCounter implements Counter {
         int current;
 
         do {
-            current = unsafe.getIntVolatile(this, valueOffset);
-        } while (!unsafe.compareAndSwapInt(this, valueOffset, current, current + 1));
+            current = UNSAFE.getIntVolatile(this, valueOffset);
+        } while (!UNSAFE.compareAndSwapInt(this, valueOffset, current, current + 1));
     }
+
 
     @Override
     public int get() {
