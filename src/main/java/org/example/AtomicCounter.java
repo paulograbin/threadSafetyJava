@@ -2,7 +2,7 @@ package org.example;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-public final class AtomicCounter implements Counter {
+public final class AtomicCounter implements CompareAndSwapCounter {
 
     private final AtomicInteger count = new AtomicInteger(0);
 

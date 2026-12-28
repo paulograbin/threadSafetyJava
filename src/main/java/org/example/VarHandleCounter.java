@@ -3,7 +3,7 @@ package org.example;
 import java.lang.invoke.MethodHandles;
 import java.lang.invoke.VarHandle;
 
-public final class VarHandleCounter implements Counter {
+public final class VarHandleCounter implements CompareAndSwapCounter {
 
     private volatile int value = 0;
     private static final VarHandle VALUE;

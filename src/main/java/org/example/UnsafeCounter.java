@@ -4,7 +4,7 @@ import sun.misc.Unsafe;
 
 import java.lang.reflect.Field;
 
-public final class UnsafeCounter implements Counter {
+public final class UnsafeCounter implements CompareAndSwapCounter {
 
     private volatile int count = 0;
     private static Unsafe UNSAFE;
